@@ -108,14 +108,14 @@ class FavoriteScreen extends StatelessWidget {
                 ),
                 subtitle: Row(
                   children: [
-                    const Icon(Icons.star, size: 14, color: Colors.amber),
-                    const SizedBox(width: 4),
                     Text(
                       product.price.toString(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
+                    const SizedBox(width: 4),
+                    const Icon(Icons.star, size: 14, color: Colors.amber),
                     Text(
                       product.rating != null
                           ? product.rating!.toString()
