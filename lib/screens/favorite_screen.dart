@@ -106,18 +106,24 @@ class FavoriteScreen extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
-                // subtitle: Row(
-                //   children: [
-                //     const Icon(Icons.star, size: 14, color: Colors.amber),
-                //     const SizedBox(width: 4),
-                //     Text(
-                //       product.rating != null
-                //           ? product.rating!.toString()
-                //           : 'No rating',
-                //       style: const TextStyle(fontSize: 12),
-                //     ),
-                //   ],
-                // ),
+                subtitle: Row(
+                  children: [
+                    const Icon(Icons.star, size: 14, color: Colors.amber),
+                    const SizedBox(width: 4),
+                    Text(
+                      product.price.toString(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      product.rating != null
+                          ? product.rating!.toString()
+                          : 'No rating',
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ],
+                ),
                 trailing: const Icon(Icons.chevron_right, color: Colors.grey),
                 onTap: () {
                   Get.to(() => DetailScreen(productId: product.id));
