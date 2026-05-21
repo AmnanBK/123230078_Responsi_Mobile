@@ -18,12 +18,16 @@ class Product {
   @HiveField(4)
   final String? description;
 
+  @HiveField(5)
+  final double? rating;
+
   Product({
     required this.id,
     required this.name,
     this.price,
     this.image,
     this.description,
+    this.rating,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) {
@@ -33,6 +37,9 @@ class Product {
       price: (json['price'] as num).toDouble(),
       image: json['image'],
       description: json['description'],
+      rating: json['rating'] != null && json['rating']['rate'] != null
+          ? (json['rating']['rate'] as num).toDouble()
+          : null,
     );
   }
 }

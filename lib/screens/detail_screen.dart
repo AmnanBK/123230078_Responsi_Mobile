@@ -98,8 +98,11 @@ class DetailScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(product.name, style: const TextStyle(fontSize: 18)),
+
+                const SizedBox(height: 12),
                 Text(
-                  product.name,
+                  ("\$${product.price}"),
                   style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -108,8 +111,15 @@ class DetailScreen extends StatelessWidget {
 
                 const SizedBox(height: 12),
 
+                Text(
+                  product.rating.toString(),
+                  style: const TextStyle(fontSize: 14),
+                ),
+
+                const SizedBox(height: 12),
+
                 const Text(
-                  'Description:',
+                  'Deskripsi Produk:',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
